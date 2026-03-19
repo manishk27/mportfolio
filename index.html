@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Manish Kumar Singh — Niche Tech & BFSI Recruiter | US Staffing</title>
+<meta name="description" content="Recruitment Lead specializing in Data, AI/ML, GenAI, SAP, and BFSI hiring for the US staffing market. 6+ years, award-winning, end-to-end ownership."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── TOKENS ── */
+:root{
+  --ink:#07080c;
+  --surface:#0d0f16;
+  --card:#131620;
+  --border:rgba(255,255,255,.07);
+  --border-hover:rgba(255,255,255,.13);
+  --accent:#1eb8ff;
+  --accent-dim:rgba(30,184,255,.12);
+  --accent-border:rgba(30,184,255,.22);
+  --gold:#e8a030;
+  --gold-dim:rgba(232,160,48,.1);
+  --gold-border:rgba(232,160,48,.22);
+  --green:#22c97a;
+  --green-dim:rgba(34,201,122,.08);
+  --green-border:rgba(34,201,122,.2);
+  --bright:#eef0f8;
+  --mid:#8a90aa;
+  --muted:#464c64;
+  --ff-head:'Bricolage Grotesque',system-ui,sans-serif;
+  --ff-body:'Instrument Sans',system-ui,sans-serif;
+  --ff-mono:'JetBrains Mono',monospace;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--ink);color:var(--bright);font-family:var(--ff-body);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:#1e2230;border-radius:99px}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ink);
+  transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);
+}
+#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.sp-mono{
+  width:88px;height:88px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(30,184,255,.12),rgba(30,184,255,.04));
+  border:1px solid var(--accent-border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-head);font-size:2rem;font-weight:800;
+  color:var(--accent);
+  box-shadow:0 0 40px rgba(30,184,255,.18);
+  margin-bottom:1.75rem;
+  animation:sp-pulse 2s ease-in-out infinite;
+}
+@keyframes sp-pulse{0%,100%{box-shadow:0 0 30px rgba(30,184,255,.15)}50%{box-shadow:0 0 50px rgba(30,184,255,.3)}}
+.sp-name{font-family:var(--ff-mono);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.75rem}
+.sp-track{width:160px;height:2px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin-bottom:.5rem}
+.sp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#7cb4ff);width:0;transition:width .04s linear}
+.sp-pct{font-family:var(--ff-mono);font-size:.58rem;color:var(--muted);letter-spacing:.15em}
+
+/* ── PROGRESS BAR ── */
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),#7cb4ff);z-index:300;width:0;transition:width .15s ease}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s,border-color .3s;
+}
+nav.solid{background:rgba(7,8,12,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.n-logo{display:flex;align-items:center;gap:.6rem;font-family:var(--ff-head);font-weight:700;font-size:.9rem;color:var(--bright)}
+.n-logo-box{
+  width:30px;height:30px;border-radius:7px;
+  background:var(--accent-dim);border:1px solid var(--accent-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:800;color:var(--accent);
+}
+.n-links{display:none;gap:.1rem}
+@media(min-width:768px){.n-links{display:flex}}
+.n-link{font-family:var(--ff-body);font-size:.82rem;padding:.3rem .85rem;border-radius:.45rem;color:var(--mid);transition:color .2s,background .2s}
+.n-link:hover,.n-link.on{color:var(--accent)}
+.n-link.on{background:var(--accent-dim)}
+.n-cta{
+  display:none;align-items:center;gap:.4rem;
+  padding:.42rem 1.1rem;border-radius:.55rem;
+  font-size:.82rem;font-weight:600;
+  background:var(--accent);color:var(--ink);
+  transition:background .2s,box-shadow .2s;
+}
+@media(min-width:768px){.n-cta{display:flex}}
+.n-cta:hover{background:#44c5ff;box-shadow:0 0 20px rgba(30,184,255,.35)}
+.burger{padding:.45rem;border-radius:.45rem;color:var(--mid);font-size:1.1rem;display:block}
+@media(min-width:768px){.burger{display:none}}
+
+/* ── MOBILE MENU ── */
+#mob{
+  position:fixed;inset:0;z-index:150;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  background:rgba(7,8,12,.97);backdrop-filter:blur(20px);
+  opacity:0;pointer-events:none;transform:translateY(-10px);
+  transition:opacity .25s,transform .25s;
+}
+#mob.open{opacity:1;pointer-events:auto;transform:none}
+#mob button{font-family:var(--ff-head);font-size:1.8rem;font-weight:700;color:var(--bright);transition:color .2s}
+#mob button:hover{color:var(--accent)}
+#mob .m-cta{margin-top:.5rem;padding:.7rem 2.2rem;border-radius:.7rem;background:var(--accent);color:var(--ink);font-weight:600}
+
+/* ── CANVAS ── */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+
+/* ── SECTIONS ── */
+main{position:relative;z-index:1}
+section{padding:5.5rem 1.5rem}
+.wrap{max-width:1020px;margin:0 auto}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.r.v{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-22px);transition:opacity .6s ease,transform .6s ease}
+.rl.v{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(22px);transition:opacity .6s ease,transform .6s ease}
+.rr.v{opacity:1;transform:none}
+
+/* LABELS / HEADINGS */
+.tag{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;display:inline-block;margin-bottom:.8rem}
+.tag.a{color:var(--accent)}.tag.g{color:var(--gold)}.tag.gr{color:var(--green)}
+h2{font-family:var(--ff-head);font-size:clamp(1.85rem,4.5vw,3rem);font-weight:800;line-height:1.08;margin-bottom:3rem}
+.grad{background:linear-gradient(135deg,var(--accent),#7cb4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-g{background:linear-gradient(135deg,var(--gold),#f0c060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-gr{background:linear-gradient(135deg,var(--green),#60d4a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* GLASS CARDS */
+.card{background:rgba(19,22,32,.7);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;transition:border-color .25s}
+.card:hover{border-color:var(--border-hover)}
+.card.a-glow:hover{border-color:var(--accent-border);box-shadow:0 4px 28px rgba(30,184,255,.07)}
+.card.g-glow:hover{border-color:var(--gold-border);box-shadow:0 4px 28px rgba(232,160,48,.07)}
+
+/* CHIP */
+.chip{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-family:var(--ff-mono);font-size:.62rem;font-weight:500;letter-spacing:.03em;white-space:nowrap}
+.chip.a{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.chip.g{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border)}
+.chip.gr{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border)}
+.chip.w{background:rgba(255,255,255,.06);color:var(--mid);border:1px solid var(--border)}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding-top:6.5rem;padding-bottom:3.5rem;
+}
+.hero-eyebrow{display:flex;align-items:center;gap:.55rem;margin-bottom:1.4rem}
+.h-dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);animation:blink 2.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-kicker{font-family:var(--ff-mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero-h1{
+  font-family:var(--ff-head);
+  font-size:clamp(2.6rem,7.5vw,5.4rem);
+  font-weight:800;line-height:1.0;
+  letter-spacing:-.02em;
+  margin-bottom:1.1rem;
+}
+.hero-sub{font-size:1rem;color:var(--mid);max-width:560px;line-height:1.7;margin-bottom:.85rem}
+.hero-cred{
+  display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2.2rem;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.78rem 1.65rem;border-radius:.65rem;
+  font-weight:600;font-size:.88rem;
+  background:var(--accent);color:var(--ink);
+  transition:background .2s,box-shadow .2s;
+}
+.btn-primary:hover{background:#44c5ff;box-shadow:0 0 24px rgba(30,184,255,.4)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.78rem 1.65rem;border-radius:.65rem;
+  font-weight:600;font-size:.88rem;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--bright);
+  transition:border-color .2s,background .2s;
+}
+.btn-outline:hover{border-color:var(--accent-border);background:var(--accent-dim)}
+.hero-contacts{display:flex;flex-wrap:wrap;gap:1.1rem}
+.hc{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--ff-mono);font-size:.68rem;color:var(--muted);transition:color .2s}
+.hc:hover{color:var(--accent)}
+.hero-right{display:flex;flex-direction:column;gap:.75rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.stat-tile{padding:1rem 1.1rem;border-radius:10px}
+.stat-val{font-family:var(--ff-head);font-size:1.8rem;font-weight:800;line-height:1}
+.stat-lbl{font-size:.72rem;color:var(--mid);margin-top:.2rem}
+.open-badge{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.9rem 1.1rem;border-radius:10px;
+  background:var(--green-dim);border:1px solid var(--green-border);
+}
+.ob-dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--green);flex-shrink:0;animation:blink 2s ease-in-out infinite}
+.ob-text{font-size:.82rem;font-weight:600;color:var(--green)}
+.ob-sub{font-size:.72rem;color:var(--mid);margin-top:.1rem}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:800px){.hero-grid{grid-template-columns:1.15fr 1fr}}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ABOUT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#about{background:rgba(13,15,22,.5)}
+.about-grid{display:grid;gap:2.5rem;align-items:start}
+@media(min-width:768px){.about-grid{grid-template-columns:1.1fr 1fr}}
+.about-body{font-size:.95rem;color:rgba(238,240,248,.72);line-height:1.8}
+.about-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.about-meta{display:flex;flex-direction:column;gap:.65rem}
+.am-row{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 1rem;border-radius:9px}
+.am-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.am-label{font-size:.7rem;color:var(--muted);font-family:var(--ff-mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.15rem}
+.am-val{font-size:.85rem;color:var(--bright);font-weight:500}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SPECIALIZATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#specializations{background:rgba(7,8,12,.6)}
+.spec-grid{display:grid;gap:.9rem;grid-template-columns:1fr}
+@media(min-width:560px){.spec-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.spec-grid{grid-template-columns:1fr 1fr 1fr}}
+.spec-card{padding:1.4rem 1.5rem;border-radius:12px;border:1px solid var(--border);transition:border-color .25s,transform .2s}
+.spec-card:hover{border-color:var(--accent-border);transform:translateY(-3px)}
+.spec-icon{font-size:1.4rem;margin-bottom:.85rem}
+.spec-title{font-family:var(--ff-head);font-size:.95rem;font-weight:700;color:var(--bright);margin-bottom:.4rem}
+.spec-desc{font-size:.82rem;color:var(--mid);line-height:1.6}
+.spec-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.9rem}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   IMPACT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#impact{background:rgba(13,15,22,.4)}
+.impact-grid{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+@media(min-width:768px){.impact-grid{grid-template-columns:repeat(4,1fr)}}
+.imp-card{padding:1.3rem;border-radius:12px;text-align:center}
+.imp-num{font-family:var(--ff-head);font-size:2.2rem;font-weight:800;line-height:1}
+.imp-label{font-size:.75rem;color:var(--mid);margin-top:.3rem;line-height:1.4}
+.exp-strip{margin-top:2.5rem;display:flex;flex-direction:column;gap:.75rem}
+.exp-row{padding:1.1rem 1.4rem;border-radius:10px;display:flex;align-items:flex-start;gap:.9rem}
+.exp-bullet{color:var(--accent);flex-shrink:0;margin-top:.18rem;font-size:.7rem}
+.exp-company{font-family:var(--ff-head);font-size:.88rem;font-weight:700;color:var(--bright)}
+.exp-role{font-size:.78rem;color:var(--mid);margin-top:.1rem}
+.exp-detail{font-size:.8rem;color:rgba(238,240,248,.62);margin-top:.35rem;line-height:1.55}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SAMPLE ROLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#roles{background:rgba(7,8,12,.5)}
+.roles-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:640px){.roles-grid{grid-template-columns:1fr 1fr}}
+.role-card{padding:1.5rem;border-radius:13px;border:1px solid var(--border);transition:border-color .25s,transform .2s;cursor:default}
+.role-card:hover{border-color:var(--accent-border);transform:translateY(-2px);box-shadow:0 6px 30px rgba(30,184,255,.06)}
+.role-type{font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.role-title{font-family:var(--ff-head);font-size:1rem;font-weight:700;color:var(--bright);margin-bottom:.45rem}
+.role-desc{font-size:.82rem;color:var(--mid);line-height:1.6;margin-bottom:.9rem}
+.role-skills{display:flex;flex-wrap:wrap;gap:.3rem}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   WHY WORK WITH ME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#why{background:rgba(13,15,22,.5)}
+.why-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.why-grid{grid-template-columns:1fr 1fr}}
+.why-card{padding:2rem;border-radius:14px}
+.why-label{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+.why-title{font-family:var(--ff-head);font-size:1.15rem;font-weight:700;margin-bottom:1.2rem}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.why-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.88rem;color:rgba(238,240,248,.75);line-height:1.5}
+.why-list li span.icon{font-size:.85rem;flex-shrink:0;margin-top:.1rem}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#process{background:rgba(7,8,12,.6)}
+.process-steps{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:560px){.process-steps{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.process-steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:1.6rem 1.4rem;border-radius:12px;position:relative;border:1px solid var(--border);transition:border-color .25s}
+.step:hover{border-color:var(--accent-border)}
+.step-num{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.15em;color:var(--muted);margin-bottom:.75rem}
+.step-icon{font-size:1.5rem;margin-bottom:.75rem}
+.step-title{font-family:var(--ff-head);font-size:.95rem;font-weight:700;color:var(--bright);margin-bottom:.5rem}
+.step-desc{font-size:.8rem;color:var(--mid);line-height:1.6}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   AWARDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#awards{background:rgba(13,15,22,.5)}
+.awards-grid{display:grid;gap:.9rem;grid-template-columns:1fr}
+@media(min-width:560px){.awards-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.awards-grid{grid-template-columns:1fr 1fr 1fr}}
+.award-card{padding:1.3rem 1.4rem;border-radius:12px;border:1px solid var(--gold-border);background:var(--gold-dim);transition:transform .2s,box-shadow .2s}
+.award-card:hover{transform:translateY(-3px);box-shadow:0 6px 28px rgba(232,160,48,.1)}
+.award-icon{font-size:1.2rem;margin-bottom:.7rem}
+.award-title{font-family:var(--ff-head);font-size:.92rem;font-weight:700;color:var(--gold);margin-bottom:.2rem}
+.award-org{font-size:.75rem;color:var(--mid)}
+.award-badge{margin-top:.6rem}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CTA CLOSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#cta{background:rgba(7,8,12,.4);text-align:center}
+.cta-box{
+  max-width:680px;margin:0 auto;
+  padding:3.5rem 2rem;border-radius:20px;
+  background:linear-gradient(135deg,rgba(30,184,255,.07),rgba(124,180,255,.04));
+  border:1px solid var(--accent-border);
+}
+.cta-headline{font-family:var(--ff-head);font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:.9rem}
+.cta-sub{font-size:.92rem;color:var(--mid);line-height:1.7;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:2rem}
+.cta-links{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center}
+.cl{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--ff-mono);font-size:.7rem;color:var(--muted);transition:color .2s}
+.cl:hover{color:var(--accent)}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer{position:relative;z-index:1;padding:2.5rem 1.5rem;border-top:1px solid var(--border)}
+.footer-inner{max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:.6rem;align-items:center;text-align:center}
+@media(min-width:640px){.footer-inner{flex-direction:row;justify-content:space-between;text-align:left}}
+.footer-brand{font-family:var(--ff-head);font-size:.85rem;font-weight:700;color:var(--bright)}
+.footer-copy{font-family:var(--ff-mono);font-size:.62rem;color:var(--muted)}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   KEYFRAMES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.float{animation:float 3s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .r,.rl,.rr{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-mono float">MK</div>
+  <p class="sp-name">Manish Kumar Singh</p>
+  <div class="sp-track"><div class="sp-fill" id="sp-fill"></div></div>
+  <p class="sp-pct" id="sp-pct">0%</p>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- CANVAS -->
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <button class="n-logo" onclick="scrollTo({top:0,behavior:'smooth'})">
+    <div class="n-logo-box">MK</div>
+    <span>Manish Kumar Singh</span>
+  </button>
+  <div class="n-links" id="n-links">
+    <a class="n-link" href="#philosophy" data-s="philosophy">Thinking</a>
+    <a class="n-link" href="#about" data-s="about">About</a>
+    <a class="n-link" href="#specializations" data-s="specializations">Specializations</a>
+    <a class="n-link" href="#process" data-s="process">Process</a>
+    <a class="n-link" href="#awards" data-s="awards">Awards</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:.5rem">
+    <a class="n-cta" href="mailto:manish.kusingh2798@gmail.com">Connect →</a>
+    <button class="burger" id="burger" onclick="toggleMob()">☰</button>
+  </div>
+</nav>
+
+<!-- MOB MENU -->
+<div id="mob">
+  <button onclick="goTo('about')">About</button>
+  <button onclick="goTo('specializations')">Specializations</button>
+  <button onclick="goTo('roles')">Roles</button>
+  <button onclick="goTo('process')">Process</button>
+  <button onclick="goTo('awards')">Awards</button>
+  <a class="m-cta" href="mailto:manish.kusingh2798@gmail.com">Connect →</a>
+</div>
+
+<!-- MAIN -->
+<main>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <!-- LEFT -->
+      <div>
+        <div class="hero-eyebrow r">
+          <div class="h-dot"></div>
+          <span class="hero-kicker">Recruitment Lead · US Staffing · Tech & BFSI</span>
+        </div>
+        <h1 class="hero-h1 r" style="transition-delay:.07s">
+          The Recruiter<br>
+          Understanding the Role —<br>
+          <span class="grad">Not Just Filling It.</span>
+        </h1>
+        <p class="hero-sub r" style="transition-delay:.14s">
+          Six years at the intersection of niche technology and deliberate hiring practice. Data, AI/ML, GenAI, SAP, and BFSI roles for the US staffing market.
+        </p>
+        <div class="hero-cred r" style="transition-delay:.18s">
+          <span class="chip a">6+ Years · US Staffing</span>
+          <span class="chip a">Niche Domain Specialist</span>
+          <span class="chip a">End-to-End Ownership</span>
+        </div>
+        <div class="hero-cta r" style="transition-delay:.23s">
+          <a class="btn-primary" href="https://www.linkedin.com/in/manishkusingh/" target="_blank">Connect on LinkedIn</a>
+          <a class="btn-outline" href="#philosophy">How I think about hiring</a>
+        </div>
+        <div class="hero-contacts r" style="transition-delay:.28s">
+          <a class="hc" href="mailto:manish.kusingh2798@gmail.com">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            manish.kusingh2798@gmail.com
+          </a>
+          <a class="hc" href="tel:+917384369111">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 7384369111
+          </a>
+          <a class="hc" href="https://www.linkedin.com/in/manishkusingh/" target="_blank">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            linkedin.com/in/manishkusingh
+          </a>
+        </div>
+      </div>
+      <!-- RIGHT -->
+      <div class="hero-right rr" style="transition-delay:.12s">
+        <div class="open-badge card">
+          <div class="ob-dot"></div>
+          <div>
+            <div class="ob-text">Open to Thoughtful Conversations</div>
+            <div class="ob-sub">Hiring · Domain · Strategy</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile card">
+            <div class="stat-val grad">6+</div>
+            <div class="stat-lbl">Years in US Staffing &amp; TA</div>
+          </div>
+          <div class="stat-tile card">
+            <div class="stat-val grad">L3/L4/L5</div>
+            <div class="stat-lbl">Senior &amp; Leadership Track Roles</div>
+          </div>
+          <div class="stat-tile card">
+            <div class="stat-val grad">4×</div>
+            <div class="stat-lbl">Digital Champion Award</div>
+          </div>
+          <div class="stat-tile card">
+            <div class="stat-val grad">MSP</div>
+            <div class="stat-lbl">VMS Expertise: Beeline · Fieldglass · IQN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="wrap">
+    <span class="tag a r">About Me</span>
+    <div class="about-grid">
+      <div class="rl" style="transition-delay:.05s">
+        <h2 style="margin-bottom:1.2rem">Six Years. Multiple Markets.<br><span class="grad">One Consistent Approach.</span></h2>
+        <p class="about-body">
+          I've spent 6+ years in US staffing, specializing in niche technology and BFSI roles across contract and full-time mandates. My focus: Data Science, AI/ML, GenAI, SAP, Quantitative Analytics, and enterprise technology hiring.
+        </p>
+        <p class="about-body" style="margin-top:.9rem">
+          Currently Recruitment Lead at Mindlance, owning end-to-end hiring for a large banking engagement. Previously at PTR Global, Russell Tobin, and Ascendion. I've built hiring processes across MSP/VMS environments and led recruiting teams with a focus on quality and durability over volume.
+        </p>
+        <div class="about-tags">
+          <span class="chip a">End-to-End TA</span>
+          <span class="chip a">MSP / VMS Hiring</span>
+          <span class="chip a">GenAI &amp; AI/ML</span>
+          <span class="chip a">BFSI Domain</span>
+          <span class="chip a">Team Leadership</span>
+          <span class="chip a">Offer &amp; Onboarding</span>
+          <span class="chip w">Beeline</span>
+          <span class="chip w">Fieldglass</span>
+          <span class="chip w">IQNavigator</span>
+        </div>
+      </div>
+      <div class="rr about-meta" style="transition-delay:.1s">
+        <div class="am-row card">
+          <div class="am-icon">🏢</div>
+          <div>
+            <div class="am-label">Current Role</div>
+            <div class="am-val">Recruitment Lead — Mindlance India</div>
+          </div>
+        </div>
+        <div class="am-row card">
+          <div class="am-icon">🌐</div>
+          <div>
+            <div class="am-label">Market Focus</div>
+            <div class="am-val">US Staffing — Contract &amp; Full-Time</div>
+          </div>
+        </div>
+        <div class="am-row card">
+          <div class="am-icon">🎓</div>
+          <div>
+            <div class="am-label">Education</div>
+            <div class="am-val">B.Tech – CSE · Centurion University, 2020</div>
+          </div>
+        </div>
+        <div class="am-row card">
+          <div class="am-icon">⚡</div>
+          <div>
+            <div class="am-label">Domain Expertise</div>
+            <div class="am-val">Data / AI · GenAI · SAP · BFSI · Cloud</div>
+          </div>
+        </div>
+        <div class="am-row card">
+          <div class="am-icon">📜</div>
+          <div>
+            <div class="am-label">Certifications</div>
+            <div class="am-val">DRCP Level I &amp; II · LinkedIn Recruiter AI · HR Foundations · Data Analytics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SPECIALIZATIONS ═══ -->
+<section id="specializations">
+  <div class="wrap">
+    <span class="tag a r">Roles I Specialize In</span>
+    <h2 class="r" style="transition-delay:.07s">Areas I've Invested In<br><span class="gradient-text">Understanding — Not Just Sourcing.</span></h2>
+    <div class="spec-grid">
+
+      <div class="spec-card card r" style="transition-delay:.05s">
+        <div class="spec-icon">🤖</div>
+        <div class="spec-title">GenAI / LLM Engineers</div>
+        <div class="spec-desc">Prompt engineers, RAG architects, LLM fine-tuning specialists, and AI platform engineers driving enterprise GenAI adoption.</div>
+        <div class="spec-tags">
+          <span class="chip a">LLM</span><span class="chip a">RAG</span><span class="chip a">LangChain</span><span class="chip a">OpenAI</span><span class="chip a">Hugging Face</span>
+        </div>
+      </div>
+
+      <div class="spec-card card r" style="transition-delay:.09s">
+        <div class="spec-icon">📊</div>
+        <div class="spec-title">Data Scientist / ML Engineer</div>
+        <div class="spec-desc">Predictive modelers, NLP specialists, and ML pipeline engineers for banking, insurance, and enterprise clients.</div>
+        <div class="spec-tags">
+          <span class="chip a">Python</span><span class="chip a">TensorFlow</span><span class="chip a">PyTorch</span><span class="chip a">MLOps</span>
+        </div>
+      </div>
+
+      <div class="spec-card card r" style="transition-delay:.13s">
+        <div class="spec-icon">📈</div>
+        <div class="spec-title">Quantitative Analytics / Risk Modeling</div>
+        <div class="spec-desc">Quant analysts, risk modelers, and credit risk professionals for BFSI clients requiring regulatory and stress-testing expertise.</div>
+        <div class="spec-tags">
+          <span class="chip a">SAS</span><span class="chip a">R</span><span class="chip a">Credit Risk</span><span class="chip a">Basel III</span>
+        </div>
+      </div>
+
+      <div class="spec-card card r" style="transition-delay:.17s">
+        <div class="spec-icon">☁️</div>
+        <div class="spec-title">Data Engineers / Cloud Engineers</div>
+        <div class="spec-desc">Pipeline architects, Spark and dbt experts, and cloud platform engineers supporting modern data infrastructure builds.</div>
+        <div class="spec-tags">
+          <span class="chip a">Spark</span><span class="chip a">Databricks</span><span class="chip a">AWS</span><span class="chip a">Azure</span><span class="chip a">dbt</span>
+        </div>
+      </div>
+
+      <div class="spec-card card r" style="transition-delay:.21s">
+        <div class="spec-icon">🔧</div>
+        <div class="spec-title">SAP / Enterprise Tech</div>
+        <div class="spec-desc">SAP Ariba, S/4HANA, and ERP integration consultants for large-scale enterprise transformation programs.</div>
+        <div class="spec-tags">
+          <span class="chip a">SAP Ariba</span><span class="chip a">S/4HANA</span><span class="chip a">ERP</span><span class="chip a">Integration</span>
+        </div>
+      </div>
+
+      <div class="spec-card card r" style="transition-delay:.25s">
+        <div class="spec-icon">🏦</div>
+        <div class="spec-title">BFSI Technology Roles</div>
+        <div class="spec-desc">Business Execution, Change Management, and technology leadership roles within banking, financial services, and insurance environments.</div>
+        <div class="spec-tags">
+          <span class="chip a">BFSI</span><span class="chip a">Change Mgmt</span><span class="chip a">L3/L4/L5</span><span class="chip a">Business Execution</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="impact">
+  <div class="wrap">
+    <span class="tag a r">Experience</span>
+    <h2 class="r" style="transition-delay:.07s">Companies I've Hired For.<br><span class="gradient-text">Context Behind Each Role.</span></h2>
+
+    <div class="exp-strip r" style="transition-delay:.12s">
+
+      <div class="exp-row card">
+        <span class="exp-bullet">▸</span>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+            <span class="exp-company">Mindlance India</span>
+            <span class="chip a">Sep 2025 – Present</span>
+            <span class="chip gr">Current</span>
+          </div>
+          <div class="exp-role">Recruitment Lead</div>
+          <div class="exp-detail" style="margin-top:.5rem">End-to-end ownership of technology hiring for <strong style="color:var(--bright)">Wells Fargo</strong> — one of the largest banking engagements in the portfolio. Full lifecycle from requirement intake through Day-1 onboarding. Delivered niche hiring across GenAI, AI/ML, and L3/L4/L5 technology roles. Built standardized hiring processes to reduce dependency and improve turnaround.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem">
+            <span class="chip w">Wells Fargo</span>
+            <span class="chip a">GenAI / AI/ML</span>
+            <span class="chip a">L3/L4/L5 Tech</span>
+            <span class="chip a">Gold Award – Tech Vertical</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-row card">
+        <span class="exp-bullet">▸</span>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+            <span class="exp-company">PTR Global India (Pinnacle Group)</span>
+            <span class="chip w">Jan 2025 – Sep 2025</span>
+          </div>
+          <div class="exp-role">Senior Recruitment Consultant</div>
+          <div class="exp-detail" style="margin-top:.5rem">Supported enterprise and BFSI hiring mandates for <strong style="color:var(--bright)">Wells Fargo</strong> and <strong style="color:var(--bright)">Accenture</strong>. Delivered niche technology hiring including GenAI roles. Led a team of recruiters through sourcing strategy and pipeline management. Operated across MSP/VMS platforms with process discipline.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem">
+            <span class="chip w">Wells Fargo</span>
+            <span class="chip w">Accenture</span>
+            <span class="chip a">BFSI</span>
+            <span class="chip a">Team Lead</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-row card">
+        <span class="exp-bullet">▸</span>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+            <span class="exp-company">Russell Tobin (Pride Global)</span>
+            <span class="chip w">Feb 2024 – Jan 2025</span>
+          </div>
+          <div class="exp-role">Senior Associate – Talent Acquisition</div>
+          <div class="exp-detail" style="margin-top:.5rem">Managed full-cycle hiring for marquee clients including <strong style="color:var(--bright)">Morgan Stanley</strong>, <strong style="color:var(--bright)">Microsoft</strong>, <strong style="color:var(--bright)">Apple</strong>, <strong style="color:var(--bright)">Uber</strong>, and <strong style="color:var(--bright)">UnitedHealth Group</strong>. Handled offer negotiation, rate alignment, and onboarding coordination across diverse technology and business roles.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem">
+            <span class="chip w">Morgan Stanley</span>
+            <span class="chip w">Microsoft</span>
+            <span class="chip w">Apple</span>
+            <span class="chip w">Uber</span>
+            <span class="chip w">UHG</span>
+            <span class="chip a">X Axis Award · Aug 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-row card">
+        <span class="exp-bullet">▸</span>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+            <span class="exp-company">Ascendion (formerly Collabera)</span>
+            <span class="chip w">Jan 2021 – Jun 2023</span>
+          </div>
+          <div class="exp-role">Talent Acquisition Specialist</div>
+          <div class="exp-detail" style="margin-top:.5rem">Delivered IT recruitment for <strong style="color:var(--bright)">Accenture</strong> across US markets, with end client hiring for <strong style="color:var(--bright)">JPMorgan Chase</strong>, <strong style="color:var(--bright)">UBS</strong>, and <strong style="color:var(--bright)">Amazon</strong>. Covered ERP, software, cloud, and data verticals. Mentored team members and built sourcing strategies that consistently hit SLA targets.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem">
+            <span class="chip w">Accenture</span>
+            <span class="chip w">JPMC</span>
+            <span class="chip w">UBS</span>
+            <span class="chip w">Amazon</span>
+            <span class="chip a">4× Digital Champion</span>
+            <span class="chip a">Rising Star Award</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ WHY WORK WITH ME ═══ -->
+<section id="why">
+  <div class="wrap">
+    <span class="tag a r">Perspective</span>
+    <h2 class="r" style="transition-delay:.07s">A Few Things I Think<br><span class="grad">Matter in This Work.</span></h2>
+    <div class="why-grid">
+
+      <!-- FOR CLIENTS -->
+      <div class="why-card card a-glow r" style="transition-delay:.08s">
+        <div class="why-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span style="color:var(--accent)">For Hiring Managers &amp; Clients</span>
+        </div>
+        <div class="why-title">Domain fluency changes the quality of every step.</div>
+        <ul class="why-list">
+          <li><span class="icon">🎯</span>Deep niche understanding — I know what a RAG pipeline is, what Basel III requires, and what separates an L3 from an L5. No keyword guessing.</li>
+          <li><span class="icon">⚡</span>Faster turnaround — structured intake, pre-screened pipeline, and fewer rounds of back-and-forth to get to the right candidate.</li>
+          <li><span class="icon">🔒</span>MSP/VMS expertise — comfortable operating in Beeline, SAP Fieldglass, and IQNavigator environments with zero hand-holding required.</li>
+          <li><span class="icon">📋</span>Process ownership — I build hiring workflows that reduce dependency on me and improve your time-to-hire over time.</li>
+          <li><span class="icon">🤝</span>Stakeholder alignment — I've operated as a single point of contact for banking clients, managing expectations across HR, Finance, and delivery teams.</li>
+        </ul>
+      </div>
+
+      <!-- FOR CANDIDATES -->
+      <div class="why-card card g-glow r" style="transition-delay:.14s">
+        <div class="why-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+          <span style="color:var(--gold)">For Candidates in Data / AI / Tech</span>
+        </div>
+        <div class="why-title">Transparency through the full process, not just at offer.</div>
+        <ul class="why-list">
+          <li><span class="icon">🔍</span>Access to niche roles — BFSI, GenAI, Quant, and SAP mandates that don't show up on job boards because they're sourced directly through client relationships.</li>
+          <li><span class="icon">💬</span>Transparent communication — you'll know exactly where you stand after every interview stage. No ghosting, no vague updates.</li>
+          <li><span class="icon">💰</span>Market-aligned positioning — I'll help you understand your rate range, negotiate what you're worth, and align expectations before you walk into the conversation.</li>
+          <li><span class="icon">🛬</span>Onboarding coordination — I stay involved through your Day-1, handling documentation, compliance, and start-date alignment so nothing falls through.</li>
+          <li><span class="icon">📈</span>Long-term view — I'm building a network, not filling a quota. If this role isn't the right fit, I'll tell you and keep you in mind for the next one.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process">
+  <div class="wrap">
+    <span class="tag a r">How I Work</span>
+    <h2 class="r" style="transition-delay:.07s">A Process Built for<br><span class="gradient-text">Speed and Durability.</span></h2>
+    <div class="process-steps">
+
+      <div class="step card r" style="transition-delay:.05s">
+        <div class="step-num">STEP 01</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-title">Requirement Intake</div>
+        <div class="step-desc">Deep-dive on the role: tech stack, team context, budget band, timeline, and what "great" actually looks like — not just the JD.</div>
+      </div>
+
+      <div class="step card r" style="transition-delay:.1s">
+        <div class="step-num">STEP 02</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Sourcing &amp; Screening</div>
+        <div class="step-desc">Boolean-driven, multi-platform sourcing across LinkedIn, Dice, and niche boards — followed by structured screening for skills, availability, and culture alignment.</div>
+      </div>
+
+      <div class="step card r" style="transition-delay:.15s">
+        <div class="step-num">STEP 03</div>
+        <div class="step-icon">✅</div>
+        <div class="step-title">Shortlisting</div>
+        <div class="step-desc">Only pre-qualified candidates submitted. Each profile comes with a clear summary: strengths, gaps, rate, and availability — so you can make decisions fast.</div>
+      </div>
+
+      <div class="step card r" style="transition-delay:.20s">
+        <div class="step-num">STEP 04</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">Offer &amp; Onboarding</div>
+        <div class="step-desc">Offer negotiation, documentation, background verification, compliance check, and Day-1 readiness coordination — owned end to end.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AWARDS ═══ -->
+<section id="awards">
+  <div class="wrap">
+    <span class="tag g r">Recognition</span>
+    <h2 class="r" style="transition-delay:.07s">Award-Winning<br><span class="grad-g">Performance.</span></h2>
+    <div class="awards-grid">
+
+      <div class="award-card r" style="transition-delay:.05s">
+        <div class="award-icon">🥇</div>
+        <div class="award-title">Gold Award – Technology Vertical</div>
+        <div class="award-org">Mindlance India · Annual Winner</div>
+        <div class="award-badge"><span class="chip g">Highest Recognition</span></div>
+      </div>
+
+      <div class="award-card r" style="transition-delay:.09s">
+        <div class="award-icon">🏆</div>
+        <div class="award-title">True Value Addition – X Axis Award</div>
+        <div class="award-org">Russell Tobin (Pride Global)</div>
+        <div class="award-badge"><span class="chip g">Aug 2024</span></div>
+      </div>
+
+      <div class="award-card r" style="transition-delay:.13s">
+        <div class="award-icon">⭐</div>
+        <div class="award-title">Ultimate Digital Champion</div>
+        <div class="award-org">Collabera / Ascendion</div>
+        <div class="award-badge"><span class="chip g">4× Winner</span></div>
+      </div>
+
+      <div class="award-card r" style="transition-delay:.17s">
+        <div class="award-icon">🌟</div>
+        <div class="award-title">Rising Star Award</div>
+        <div class="award-org">Collabera Inc. (Ascendion)</div>
+        <div class="award-badge"><span class="chip g">Annual Recognition</span></div>
+      </div>
+
+      <div class="award-card r" style="transition-delay:.21s">
+        <div class="award-icon">🎯</div>
+        <div class="award-title">Performer Award</div>
+        <div class="award-org">Collabera / Ascendion</div>
+        <div class="award-badge"><span class="chip g">2× Winner</span></div>
+      </div>
+
+      <div class="award-card r" style="transition-delay:.25s">
+        <div class="award-icon">🚀</div>
+        <div class="award-title">Upcoming Talent of Collabera</div>
+        <div class="award-org">Collabera – Blaze 2021</div>
+        <div class="award-badge"><span class="chip g">Annual Recognition</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA CLOSE ═══ -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-box r">
+      <p class="tag a" style="margin-bottom:1rem">Connect</p>
+      <h2 class="cta-headline">
+        If Something Here<br><span class="grad">Resonated — Let's Talk.</span>
+      </h2>
+      <p class="cta-sub">
+        I'm not always actively looking, but I'm always open to thoughtful conversations — whether that's about hiring, a domain I work in, or something you're trying to figure out.
+      </p>
+      <div class="cta-btns">
+        <a class="btn-primary" href="https://www.linkedin.com/in/manishkusingh/" target="_blank">Connect on LinkedIn</a>
+        <a class="btn-outline" href="tel:+917384369111">+91 7384369111</a>
+      </div>
+      <div class="cta-links">
+        <a class="cl" href="mailto:manish.kusingh2798@gmail.com">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          manish.kusingh2798@gmail.com
+        </a>
+        <a class="cl" href="https://www.linkedin.com/in/manishkusingh/" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/manishkusingh
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Manish Kumar Singh</div>
+      <div class="footer-copy" style="margin-top:.2rem">Recruitment Lead · Niche Tech &amp; BFSI · US Staffing</div>
+    </div>
+    <div class="footer-copy">© 2025 · All rights reserved</div>
+  </div>
+</footer>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     BONUS SECTION: Taglines + CTA Copy
+     (commented out — for reference only)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TAGLINE OPTIONS:
+1. "The Recruiter Niche Roles Actually Need."
+2. "Where Deep Tech Meets Decisive Hiring."
+3. "Niche Hiring. Full Ownership. Zero Fluff."
+
+LINKEDIN CTA VARIATION A (for Hiring Managers):
+"Hi [Name], I lead niche tech and BFSI hiring for [Client] and am currently supporting
+mandates in GenAI, Quant Analytics, and SAP. If you're running into challenges on
+hard-to-fill roles, I'd welcome a quick chat — happy to share the profiles I'm currently
+working with. Would 20 minutes this week work?"
+
+LINKEDIN CTA VARIATION B (for Candidates):
+"Hi [Name], I came across your profile while sourcing for a [Role] opening — it's a
+niche [GenAI/Quant/SAP] contract role with a top-tier [banking/enterprise] client.
+Before I send anything over, I want to make sure it's actually relevant to you. Open to
+a 10-minute call to discuss?" 
+
+WEBSITE SECTION LAYOUT:
+1. Hero (headline + credibility chips + CTAs)
+2. About (120 words + quick-facts panel)
+3. Specializations (6 domain cards)
+4. Impact / Experience (stats + company timeline)
+5. Sample Roles (4 active mandates)
+6. Why Work With Me (Clients + Candidates split)
+7. Process (4-step workflow)
+8. Awards & Credibility
+9. CTA Close
+10. Footer
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+
+<script>
+/* ── SPLASH ── */
+(function(){
+  const fill=document.getElementById('sp-fill'),pct=document.getElementById('sp-pct'),sp=document.getElementById('splash');
+  let v=0;
+  const iv=setInterval(()=>{
+    v=Math.min(100,v+2.5);
+    fill.style.width=v+'%';pct.textContent=Math.round(v)+'%';
+    if(v>=100){
+      clearInterval(iv);
+      setTimeout(()=>{sp.classList.add('out');setTimeout(()=>{sp.style.display='none';bootReveal();},580);},180);
+    }
+  },32);
+})();
+
+/* ── CANVAS BG ── */
+(function(){
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const c=document.getElementById('bg'),ctx=c.getContext('2d');
+  const mob=window.innerWidth<768,N=mob?38:85,LINK=mob?95:155;
+  let W,H,pts=[],aid;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  function init(){pts=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.4,a:Math.random()*.35+.07,da:Math.random()>.5?.0025:-.0025}))}
+  function bg(){
+    const g1=ctx.createRadialGradient(W*.12,H*.45,0,W*.12,H*.45,W*.5);
+    g1.addColorStop(0,'rgba(30,184,255,.05)');g1.addColorStop(1,'transparent');
+    ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
+    const g2=ctx.createRadialGradient(W*.88,H*.22,0,W*.88,H*.22,W*.42);
+    g2.addColorStop(0,'rgba(124,180,255,.05)');g2.addColorStop(1,'transparent');
+    ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+    const g3=ctx.createRadialGradient(W*.5,H*.9,0,W*.5,H*.9,W*.38);
+    g3.addColorStop(0,'rgba(30,184,255,.025)');g3.addColorStop(1,'transparent');
+    ctx.fillStyle=g3;ctx.fillRect(0,0,W,H);
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);bg();
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;p.a+=p.da;
+      if(p.a>.46||p.a<.05)p.da*=-1;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(160,200,255,${p.a})`;ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<LINK){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(30,184,255,${(1-d/LINK)*.09})`;ctx.lineWidth=.5;ctx.stroke()}
+    }
+    aid=requestAnimationFrame(tick);
+  }
+  if(reduced){resize();bg();return;}
+  resize();init();tick();
+  window.addEventListener('resize',()=>{resize();init();});
+})();
+
+/* ── SCROLL ── */
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  n.classList.toggle('solid',window.scrollY>40);
+  const tot=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('progress').style.width=(window.scrollY/tot*100)+'%';
+  const secs=['about','specializations','impact','roles','why','process','awards','cta'];
+  let cur='hero';
+  for(const id of secs){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<130)cur=id;}
+  document.querySelectorAll('.n-link').forEach(l=>l.classList.toggle('on',l.dataset.s===cur));
+  revChk();
+},{passive:true});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+/* ── REVEAL ── */
+function bootReveal(){
+  document.querySelectorAll('#hero .r,#hero .rr,#hero .rl').forEach((el,i)=>setTimeout(()=>el.classList.add('v'),60+i*85));
+  revChk();
+}
+function revChk(){
+  document.querySelectorAll('.r:not(.v),.rl:not(.v),.rr:not(.v)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-55)el.classList.add('v');
+  });
+}
+
+/* ── MOBILE ── */
+function toggleMob(){
+  const m=document.getElementById('mob'),b=document.getElementById('burger'),o=m.classList.toggle('open');
+  b.textContent=o?'✕':'☰';
+}
+function goTo(id){
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('burger').textContent='☰';
+}
+</script>
+</body>
+</html>
